@@ -17,5 +17,3 @@ CREATE TABLE tb_termos (
 
  FOREIGN KEY (id_usuario) REFERENCES tb_usuarios (id_usuario)
 );
-
-
