@@ -36,6 +36,11 @@ class CadastroUsuarioView(ft.View):
                                     color="#FFFFFF",
                                     on_click=self.cadastrar)
 
+        botao_retornar = ft.Button(content="Retornar",
+                                    width=250,
+                                    bgcolor="#1A535C",
+                                    color="#FFFFFF")
+
         container = ft.Container(
             content=ft.Column(
                 controls=[
@@ -44,7 +49,8 @@ class CadastroUsuarioView(ft.View):
                     subtitulo,
                     self.novo_usuario,
                     self.nova_senha,
-                    botao_cadastro
+                    botao_cadastro,
+                    botao_retornar
                 ],
                 # Esta linha centraliza todos os itens horizontalmente dentro da coluna:
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
@@ -58,21 +64,21 @@ class CadastroUsuarioView(ft.View):
 
         self.controls = [container]
 
-        def cadastrar(self):
-            usuarios = self.novo_usuario.value
-            senha = self.nova_senha.value
+    def cadastrar(self):
+        usuarios = self.novo_usuario.value
+        senha = self.nova_senha.value
 
-            if usuarios == "" or senha == "":
-                self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Você não pode cadastrar um usuário vazio!",
-                                                bgcolor="#A63A50"))
-                return
+        if usuarios == "" or senha == "":
+            self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Você não pode cadastrar um usuário vazio!",
+                                            bgcolor="#A63A50"))
+            return
 
-            result = Usuario().cadastrar(usuarios, senha)
+        result = Usuario().cadastrar(usuarios, senha)
 
-            if result == True:
-                #SNAKBAR MOSTRANDO QUE DEU CERTO
-                self.pg.show_dialog(ft.SnackBar(content="Cadastro efetuado com sucesso!", 
-                                                bgcolor= "#212121"))
-            else:
-                self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Este usuário ja está cadastrado",
-                                                bgcolor="#A63A50"))
+        if result == True:
+            #SNAKBAR MOSTRANDO QUE DEU CERTO
+            self.pg.show_dialog(ft.SnackBar(content="Cadastro efetuado com sucesso!", 
+                                            bgcolor= "#212121"))
+        else:
+            self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Este usuário ja está cadastrado",
+                                            bgcolor="#A63A50"))
