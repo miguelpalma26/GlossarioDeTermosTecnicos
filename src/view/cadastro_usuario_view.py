@@ -78,7 +78,7 @@ class CadastroUsuarioView(ft.View):
         senha = self.nova_senha.value
 
         if usuarios == "" or senha == "":
-            self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Você não pode cadastrar um usuário vazio!",
+            self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Você não pode cadastrar um usuário vazio.",
                                             bgcolor="#B91C1C"))
             return
 
@@ -89,7 +89,7 @@ class CadastroUsuarioView(ft.View):
             self.pg.show_dialog(ft.SnackBar(content="Cadastro efetuado com sucesso!", 
                                             bgcolor= "#1A535C"))
         else:
-            self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Este usuário ja está cadastrado",
+            self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Este usuário ja está cadastrado.",
                                             bgcolor="#B91C1C"))
 
     async def ir_para_login(self):

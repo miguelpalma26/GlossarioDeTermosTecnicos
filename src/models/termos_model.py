@@ -5,7 +5,7 @@ class Termos:
         pass
 
     @staticmethod
-    def incluir(termo:str,definicao:str,categoria:str) -> int:
+    def incluir(id_usuario:int,termo:str,definicao:str,categoria:str) -> int:
         conexao, cursor = Conexao().conectar()
 
         if not conexao:
@@ -14,10 +14,10 @@ class Termos:
 
         try:    
             cursor.execute("""
-                            INSERT INTO tb_termos(termo, definicao, categoria)
-                            VALUES (%s, %s, %s)
+                            INSERT INTO tb_termos(id_usuario, termo, definicao, categoria)
+                            VALUES (%s, %s, %s, %s)
                             """,
-                            [termo, definicao, categoria])
+                            [id_usuario, termo, definicao, categoria])
 
             id_usuario = cursor.lastrowid
 

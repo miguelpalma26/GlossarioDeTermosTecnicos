@@ -10,7 +10,8 @@ CREATE TABLE tb_usuarios (
 
 
 CREATE TABLE tb_termos (
- id_usuario INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+ id_termo INT PRIMARY KEY AUTO_INCREMENT,
+ id_usuario INT NOT NULL,
  termo VARCHAR(500),
  definicao VARCHAR(500),
  categoria VARCHAR(500),

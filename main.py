@@ -66,6 +66,6 @@ def main(pg:ft.Page):
     pg.on_route_change = roteamento
     roteamento()
 
-    pg.navigate("/termo")
+    pg.navigate("/login")
 
 ft.run(main)

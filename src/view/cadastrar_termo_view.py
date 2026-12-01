@@ -12,6 +12,9 @@ class CadastrarTermoView(ft.View):
         self.bgcolor = "#F8F9FA"
         self.pg.title = "Anotaí"
 
+        dados_usuario = self.pg.session.store.get("usuario_logado")
+        self.usuario = dados_usuario.get("id_usuario") or None
+
         logo = ft.Image(src="img/dewey_lapis.png",
                         width=300)
 
@@ -39,12 +42,17 @@ class CadastrarTermoView(ft.View):
         self.campo_definicao = ft.TextField(label="Definição",
                                         bgcolor="#F8FAFC")
 
-        self.campo_termo = ft.TextField(label="Categoria",
+        self.campo_categoria = ft.TextField(label="Categoria",
                                         bgcolor="#F8FAFC")
+
+        botao_registrar = ft.Button(content="Registrar",
+                                bgcolor="#1A535C",
+                                color="#FFFFFF",
+                                on_click=self.incluir)
 
         container = ft.Container(
             content=ft.Column(
-                controls=[logo, titulo, descricao],
+                controls=[logo, titulo, descricao, self.campo_termo, self.campo_definicao, self.campo_categoria, botao_registrar],
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=15
             ),
@@ -62,3 +70,24 @@ class CadastrarTermoView(ft.View):
         )
 
         self.controls = [container]
+
+    def incluir(self):
+        termo = self.campo_termo.value
+        definicao = self.campo_definicao.value
+        categoria = self.campo_categoria.value
+
+        if termo == "" or definicao == "" or categoria == "":
+            self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Você não pode cadastrar um usuário vazio.",
+                                            bgcolor="#B91C1C"))
+            return
+        
+
+        result = Termos().incluir(self.usuario, termo, definicao, categoria)
+
+        if result:
+            #SNAKBAR MOSTRANDO QUE DEU CERTO
+            self.pg.show_dialog(ft.SnackBar(content="Pronto! O Dewey já guardou esse termo na gaveta certa.", 
+                                            bgcolor= "#1A535C"))
+        else:
+            self.pg.show_dialog(ft.SnackBar(content="Ops! Preencha o termo e a definição antes de o Dewey anotar.",
+                                            bgcolor="#B91C1C"))

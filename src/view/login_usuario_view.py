@@ -93,5 +93,5 @@ class LoginUsuarioView(ft.View):
             self.pg.session.store.set("usuario_logado", result)
             self.pg.navigate("/principal")
         else:
-            self.pg.show_dialog(ft.SnackBar(content="Erro ao entrar. O usuário ou senha não é válido!",
+            self.pg.show_dialog(ft.SnackBar(content="Erro ao entrar. O usuário ou senha não é válido.",
                                             bgcolor="#B91C1C"))
