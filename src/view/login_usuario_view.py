@@ -10,18 +10,19 @@ class LoginUsuarioView(ft.View):
         self.horizontal_alignment = "center"
         self.vertical_alignment = "center"
         self.bgcolor = "#F8F9FA"
+        self.pg.title = "Anotaí"
 
         logo = ft.Image(src="img/logo_app.png",
                         width=500)
 
-        titulo = ft.Text(value="Faça sua tarefa",
+        titulo = ft.Text(value="Faça seu login",
                         weight=ft.FontWeight.BOLD,
                         color="#112A30")
 
-        self.novo_usuario = ft.TextField(label="Usuário",
+        self.usuario = ft.TextField(label="Usuário",
                                       bgcolor="#F8FAFC")
 
-        self.nova_senha = ft.TextField(label="Senha",
+        self.senha = ft.TextField(label="Senha",
                                  password=True,
                                  can_reveal_password=True,
                                  bgcolor="#F8FAFC")
@@ -29,7 +30,8 @@ class LoginUsuarioView(ft.View):
         botao = ft.Button(content="Entrar",
                                     width=250,
                                     bgcolor="#1A535C",
-                                    color="#FFFFFF")
+                                    color="#FFFFFF",
+                                    on_click=self.verificar)
 
         subtitulo = ft.Text(value="Não tem uma conta?",
                                     weight=ft.FontWeight.BOLD,
@@ -38,7 +40,8 @@ class LoginUsuarioView(ft.View):
         botao_cadastrar = ft.Button(content="Cadastre-se",
                                     width=250,
                                     bgcolor="#1A535C",
-                                    color="#FFFFFF")
+                                    color="#FFFFFF",
+                                    on_click=self.ir_para_cadastrar)
 
         linha = ft.Row(controls=[subtitulo,
                                 botao_cadastrar],
@@ -50,8 +53,8 @@ class LoginUsuarioView(ft.View):
                 controls=[
                     logo,
                     titulo,
-                    self.novo_usuario,
-                    self.nova_senha,
+                    self.usuario,
+                    self.senha,
                     botao,
                     linha
                 ],
@@ -66,3 +69,22 @@ class LoginUsuarioView(ft.View):
         )
 
         self.controls = [container]
+
+    async def ir_para_cadastrar(self):
+        await self.pg.push_route("/cadastro")
+        
+    async def verificar(self):
+        usuarios = self.usuario.value
+        senhas = self.senha.value
+
+        result = Usuario().verificar(usuarios, senhas)
+
+        if result:
+            #SNAKBAR MOSTRANDO QUE DEU CERTO
+            self.pg.show_dialog(ft.SnackBar(content="Login efetuado com sucesso!", 
+                                            bgcolor= "#212121"))
+            self.pg.session.store.set("usuario_logado", result)
+            self.pg.navigate("/principal")
+        else:
+            self.pg.show_dialog(ft.SnackBar(content="Erro ao entrar. O usuário ou senha não é válido!",
+                                            bgcolor="#A63A50"))

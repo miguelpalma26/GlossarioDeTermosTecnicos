@@ -1,8 +1,43 @@
 import flet as ft
 from src.view.cadastro_usuario_view import CadastroUsuarioView
 from src.view.login_usuario_view import LoginUsuarioView
+from src.view.principal_view import PrincipalView
+from src.view.cadastrar_termo_view import CadastrarTermoView
+from src.view.visualizar_termos_view import VisualizarTermosView
 
 def main(pg:ft.Page):
+
+    def navegacao(componente):
+        item_clicado = componente.control.selected_index
+        if item_clicado == 0:
+            pg.navigate("/principal")
+        elif item_clicado == 1:
+            pg.navigate("/termo")
+        elif item_clicado == 2:
+            pg.navigate("/visualizar")
+        elif item_clicado == 3:
+            pg.navigate("/login")
+
+    barra_navegacao = ft.NavigationBar(bgcolor="#FFFFFF",
+                                       indicator_color="#FEF9C3",
+                                        destinations=[
+                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.HOME_OUTLINED, color="#64748B"),
+                                                                    label="Início",
+                                                                    selected_icon=ft.Icon(icon=ft.Icons.HOME_ROUNDED, color="#1A535C")),
+                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.CATEGORY, color="#64748B"),
+                                                                    label="Cadastrar Termo",
+                                                                    selected_icon=ft.Icon(icon=ft.Icons.CATEGORY, color="#1A535C")),
+                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.ADD_CARD, color="#64748B"),
+                                                                    label="Visualizar Termos",
+                                                                    selected_icon=ft.Icon(icon=ft.Icons.ADD_CARD, color="#1A535C")),
+                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.LOGOUT, color="#64748B"),
+                                                                    label="Retornar",
+                                                                    selected_icon=ft.Icon(icon=ft.Icons.LOGOUT, color="#1A535C")),
+                                        ],
+                                        on_change=navegacao
+    )
+
+    
 
     def roteamento(e= None):
         pg.views.clear()
@@ -13,12 +48,24 @@ def main(pg:ft.Page):
         elif pg.route == "/login":
             tela_login_usuario = LoginUsuarioView(pg)
             pg.views.append(tela_login_usuario)
+        elif pg.route == "/principal":
+            tela_principal = PrincipalView(pg)
+            tela_principal.navigation_bar = barra_navegacao
+            pg.views.append(tela_principal)
+        elif pg.route == "/termo":
+            tela_cadastro_termo = CadastrarTermoView(pg)
+            tela_cadastro_termo.navigation_bar = barra_navegacao
+            pg.views.append(tela_cadastro_termo)
+        elif pg.route == "/visualizar":
+            tela_visualizar = VisualizarTermosView(pg)
+            tela_visualizar.navigation_bar = barra_navegacao
+            pg.views.append(tela_visualizar)
 
-        pg.update()
+            pg.update()
 
     pg.on_route_change = roteamento
     roteamento()
 
-    pg.navigate("/login")
+    pg.navigate("/principal")
 
 ft.run(main)

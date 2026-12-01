@@ -39,7 +39,8 @@ class CadastroUsuarioView(ft.View):
         botao_retornar = ft.Button(content="Retornar",
                                     width=250,
                                     bgcolor="#1A535C",
-                                    color="#FFFFFF")
+                                    color="#FFFFFF",
+                                    on_click=self.ir_para_login)
 
         container = ft.Container(
             content=ft.Column(
@@ -82,3 +83,6 @@ class CadastroUsuarioView(ft.View):
         else:
             self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Este usuário ja está cadastrado",
                                             bgcolor="#A63A50"))
+
+    async def ir_para_login(self):
+        await self.pg.push_route("/login")
