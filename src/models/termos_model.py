@@ -30,6 +30,35 @@ class Termos:
             return None
 
     @staticmethod
+    def recuperar_todos(id_usuario:int) -> list[dict]:
+        conexao, cursor = Conexao().conectar()
+    
+        if not conexao:
+            print("Erro ao conectar.")
+            return None
+
+        try:
+            cursor.execute("""
+                            SELECT  id_termo,
+                                    tb_termos.id_usuario,
+                                    termo,
+                                    definicao,
+                                    categoria,
+                            FROM tb_termos
+                            WHERE tb_termos.id_usuario = %s;
+                            """,
+                            [id_usuario])
+        
+            recuperacao = cursor.fetchall()
+                
+            conexao.close()
+                
+            return recuperacao
+        except Exception as e:
+            print(f"ERRO AO INSERIR: {e}")
+            return None
+
+    @staticmethod
     def excluir(id_usuario:int) -> bool:
         conexao, cursor = Conexao().conectar()
     

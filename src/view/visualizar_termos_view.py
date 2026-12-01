@@ -12,17 +12,20 @@ class VisualizarTermosView(ft.View):
         self.bgcolor = "#F8F9FA"
         self.pg.title = "Anotaí"
 
-        logo = ft.Image(src="img/dewey_oi.png",
+        dados_usuario = self.pg.session.store.get("usuario_logado")
+        self.usuario = dados_usuario.get("id_usuario") or None
+
+        logo = ft.Image(src="img/dewey_lupa.png",
                         width=300)
 
         titulo = ft.Text(
                             weight=ft.FontWeight.BOLD,
                             color="#112A30",
-                            size=50,
+                            size=30,
                             spans=[
-                                ft.TextSpan("Seja bem-vindo ao "),
+                                ft.TextSpan("Visualizar "),
                                 ft.TextSpan(
-                                    "Anotaí!",
+                                    "Termo.",
                                     style=ft.TextStyle(
                                         bgcolor="#FFF59D",  # Amarelo estilo marca-texto
                                     )
@@ -30,12 +33,22 @@ class VisualizarTermosView(ft.View):
                             ]
                         )
 
-        descricao = ft.Text(value="Oi! Eu sou o Dewey, seu bibliotecário digital. O Anotaí está prontinho para guardar tudo o que você aprender. Que tal cadastrar seu primeiro termo agora?",
-                              size=25)
+        descricao = ft.Text(value="Consulte, filtre e revise todos os conceitos e definições que você já salvou no Anotaí.",
+                              size=15)
+
+        self.lista_termos = []
+
+        tabela_termos = ft.DataTable(columns=[ft.DataColumn(label="ID do Termo"),
+                                                ft.DataColumn(label="Termo"),
+                                                ft.DataColumn(label="Definição"),
+                                                ft.DataColumn(label="Categoria"),
+                                                ft.DataColumn(label="Excluir")],
+                                                
+                                       rows=self.lista_termos)
 
         container = ft.Container(
             content=ft.Column(
-                controls=[logo, titulo, descricao],
+                controls=[logo, titulo, descricao, tabela_termos],
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=15
             ),
@@ -52,4 +65,37 @@ class VisualizarTermosView(ft.View):
             )
         )
 
+        self.atualizar()
+
         self.controls = [container]
+
+    def atualizar(self):
+        self.lista_termos.clear()
+        termos = Termos().recuperar_todos(self.usuario)
+
+        for termo in termos:
+            id_termo = str(termo.get("id_termo"))
+            termoss = str(termo.get("termo"))
+            definicao = str(termo.get("definicao"))
+            categoria = str(termo.get("categoria"))
+            botao_excluir = ft.IconButton(ft.Icons.DELETE,
+                                on_click=self.excluir,
+                                key=id_termo,
+                                tooltip="Excluir Categoria")
+            line = ft.DataRow(cells=[
+                                    ft.DataCell(ft.Text(id_termo)),
+                                    ft.DataCell(ft.Text(termoss)),
+                                    ft.DataCell(ft.Text(definicao)),
+                                    ft.DataCell(ft.Text(categoria)),
+                                    ft.DataCell(botao_excluir),
+                                            ]
+                                            )
+
+            self.lista_termos.append(line)
+
+        self.pg.update()
+
+    def excluir(self,e):
+        codigo = e.control.key
+        Termos().excluir(id_termo=codigo)
+        self.atualizar()
