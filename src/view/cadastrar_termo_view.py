@@ -12,17 +12,17 @@ class CadastrarTermoView(ft.View):
         self.bgcolor = "#F8F9FA"
         self.pg.title = "Anotaí"
 
-        logo = ft.Image(src="img/dewey_oi.png",
+        logo = ft.Image(src="img/dewey_lapis.png",
                         width=300)
 
         titulo = ft.Text(
                             weight=ft.FontWeight.BOLD,
                             color="#112A30",
-                            size=50,
+                            size=30,
                             spans=[
-                                ft.TextSpan("Seja bem-vindo ao "),
+                                ft.TextSpan("Cadastrar "),
                                 ft.TextSpan(
-                                    "Anotaí!",
+                                    "Termo.",
                                     style=ft.TextStyle(
                                         bgcolor="#FFF59D",  # Amarelo estilo marca-texto
                                     )
@@ -30,8 +30,17 @@ class CadastrarTermoView(ft.View):
                             ]
                         )
 
-        descricao = ft.Text(value="Oi! Eu sou o Dewey, seu bibliotecário digital. O Anotaí está prontinho para guardar tudo o que você aprender. Que tal cadastrar seu primeiro termo agora?",
-                              size=25)
+        descricao = ft.Text(value="Anote uma nova palavra ou conceito, registre sua definição e associe a uma categoria para consultar depois.",
+                              size=15)
+
+        self.campo_termo = ft.TextField(label="Termo",
+                                      bgcolor="#F8FAFC")
+
+        self.campo_definicao = ft.TextField(label="Definição",
+                                        bgcolor="#F8FAFC")
+
+        self.campo_termo = ft.TextField(label="Categoria",
+                                        bgcolor="#F8FAFC")
 
         container = ft.Container(
             content=ft.Column(

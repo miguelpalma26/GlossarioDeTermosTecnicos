@@ -10,6 +10,7 @@ class CadastroUsuarioView(ft.View):
         self.horizontal_alignment = "center"
         self.vertical_alignment = "center"
         self.bgcolor = "#F8F9FA"
+        self.pg.title = "Anotaí"
 
         logo = ft.Image(src="img/logo_app.png",
                         width=500)
@@ -58,9 +59,16 @@ class CadastroUsuarioView(ft.View):
                 spacing=15 # Opcional: ajusta o espaçamento vertical entre os itens
             ),
             padding=50,
-            bgcolor="#ffffff",
-            width=750,
-            border_radius=10
+                        bgcolor="#ffffff",
+                        width=750,
+                        border_radius=10,
+                        # Adicione a propriedade shadow abaixo:
+                        shadow=ft.BoxShadow(
+                            spread_radius=1,
+                            blur_radius=15,
+                            color=ft.Colors.with_opacity(0.1, ft.Colors.BLACK), # Sombra suave (10% de opacidade)
+                            offset=ft.Offset(0, 4), # Deslocamento (x=0, y=4 pixels para baixo)
+        )
         )
 
         self.controls = [container]
@@ -71,7 +79,7 @@ class CadastroUsuarioView(ft.View):
 
         if usuarios == "" or senha == "":
             self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Você não pode cadastrar um usuário vazio!",
-                                            bgcolor="#A63A50"))
+                                            bgcolor="#B91C1C"))
             return
 
         result = Usuario().cadastrar(usuarios, senha)
@@ -79,10 +87,10 @@ class CadastroUsuarioView(ft.View):
         if result == True:
             #SNAKBAR MOSTRANDO QUE DEU CERTO
             self.pg.show_dialog(ft.SnackBar(content="Cadastro efetuado com sucesso!", 
-                                            bgcolor= "#212121"))
+                                            bgcolor= "#1A535C"))
         else:
             self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Este usuário ja está cadastrado",
-                                            bgcolor="#A63A50"))
+                                            bgcolor="#B91C1C"))
 
     async def ir_para_login(self):
         await self.pg.push_route("/login")

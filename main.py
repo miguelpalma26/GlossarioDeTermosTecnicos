@@ -24,15 +24,15 @@ def main(pg:ft.Page):
                                         ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.HOME_OUTLINED, color="#64748B"),
                                                                     label="Início",
                                                                     selected_icon=ft.Icon(icon=ft.Icons.HOME_ROUNDED, color="#1A535C")),
-                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.CATEGORY, color="#64748B"),
+                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#64748B"),
                                                                     label="Cadastrar Termo",
-                                                                    selected_icon=ft.Icon(icon=ft.Icons.CATEGORY, color="#1A535C")),
-                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.ADD_CARD, color="#64748B"),
+                                                                    selected_icon=ft.Icon(icon=ft.Icons.ADD_CIRCLE, color="#1A535C")),
+                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.MENU_BOOK_OUTLINED, color="#64748B"),
                                                                     label="Visualizar Termos",
-                                                                    selected_icon=ft.Icon(icon=ft.Icons.ADD_CARD, color="#1A535C")),
-                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.LOGOUT, color="#64748B"),
+                                                                    selected_icon=ft.Icon(icon=ft.Icons.MENU_BOOK, color="#1A535C")),
+                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.ARROW_BACK_OUTLINED, color="#64748B"),
                                                                     label="Retornar",
-                                                                    selected_icon=ft.Icon(icon=ft.Icons.LOGOUT, color="#1A535C")),
+                                                                    selected_icon=ft.Icon(icon=ft.Icons.ARROW_BACK, color="#1A535C")),
                                         ],
                                         on_change=navegacao
     )
@@ -66,6 +66,6 @@ def main(pg:ft.Page):
     pg.on_route_change = roteamento
     roteamento()
 
-    pg.navigate("/principal")
+    pg.navigate("/termo")
 
 ft.run(main)

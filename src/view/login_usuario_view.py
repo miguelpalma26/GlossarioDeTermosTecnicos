@@ -63,9 +63,16 @@ class LoginUsuarioView(ft.View):
                 spacing=15 # Opcional: ajusta o espaçamento vertical entre os itens
             ),
             padding=50,
-            bgcolor="#ffffff",
-            width=750,
-            border_radius=10
+                        bgcolor="#ffffff",
+                        width=750,
+                        border_radius=10,
+                        # Adicione a propriedade shadow abaixo:
+                        shadow=ft.BoxShadow(
+                            spread_radius=1,
+                            blur_radius=15,
+                            color=ft.Colors.with_opacity(0.1, ft.Colors.BLACK), # Sombra suave (10% de opacidade)
+                            offset=ft.Offset(0, 4), # Deslocamento (x=0, y=4 pixels para baixo)
+        )
         )
 
         self.controls = [container]
@@ -82,9 +89,9 @@ class LoginUsuarioView(ft.View):
         if result:
             #SNAKBAR MOSTRANDO QUE DEU CERTO
             self.pg.show_dialog(ft.SnackBar(content="Login efetuado com sucesso!", 
-                                            bgcolor= "#212121"))
+                                            bgcolor= "#1A535C"))
             self.pg.session.store.set("usuario_logado", result)
             self.pg.navigate("/principal")
         else:
             self.pg.show_dialog(ft.SnackBar(content="Erro ao entrar. O usuário ou senha não é válido!",
-                                            bgcolor="#A63A50"))
+                                            bgcolor="#B91C1C"))
