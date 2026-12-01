@@ -43,7 +43,7 @@ class Termos:
                                     tb_termos.id_usuario,
                                     termo,
                                     definicao,
-                                    categoria,
+                                    categoria
                             FROM tb_termos
                             WHERE tb_termos.id_usuario = %s;
                             """,
