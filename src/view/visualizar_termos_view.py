@@ -81,7 +81,7 @@ class VisualizarTermosView(ft.View):
             botao_excluir = ft.IconButton(ft.Icons.DELETE,
                                 on_click=self.excluir,
                                 key=id_termo,
-                                tooltip="Excluir Categoria")
+                                tooltip="Excluir Termo")
             line = ft.DataRow(cells=[
                                     ft.DataCell(ft.Text(id_termo)),
                                     ft.DataCell(ft.Text(termoss)),

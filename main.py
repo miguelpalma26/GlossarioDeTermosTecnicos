@@ -4,6 +4,7 @@ from src.view.login_usuario_view import LoginUsuarioView
 from src.view.principal_view import PrincipalView
 from src.view.cadastrar_termo_view import CadastrarTermoView
 from src.view.visualizar_termos_view import VisualizarTermosView
+from src.view.buscar_termos_view import BuscarTermosView
 
 def main(pg:ft.Page):
 
@@ -16,6 +17,8 @@ def main(pg:ft.Page):
         elif item_clicado == 2:
             pg.navigate("/visualizar")
         elif item_clicado == 3:
+            pg.navigate("/buscar")
+        elif item_clicado == 4:
             pg.navigate("/login")
 
     barra_navegacao = ft.NavigationBar(bgcolor="#FFFFFF",
@@ -30,6 +33,9 @@ def main(pg:ft.Page):
                                         ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.MENU_BOOK_OUTLINED, color="#64748B"),
                                                                     label="Visualizar Termos",
                                                                     selected_icon=ft.Icon(icon=ft.Icons.MENU_BOOK, color="#1A535C")),
+                                        ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.SEARCH_OUTLINED, color="#64748B"),
+                                                                    label="Buscar Termos",
+                                                                    selected_icon=ft.Icon(icon=ft.Icons.SAVED_SEARCH, color="#1A535C")),
                                         ft.NavigationBarDestination(icon=ft.Icon(ft.Icons.ARROW_BACK_OUTLINED, color="#64748B"),
                                                                     label="Retornar",
                                                                     selected_icon=ft.Icon(icon=ft.Icons.ARROW_BACK, color="#1A535C")),
@@ -60,8 +66,12 @@ def main(pg:ft.Page):
             tela_visualizar = VisualizarTermosView(pg)
             tela_visualizar.navigation_bar = barra_navegacao
             pg.views.append(tela_visualizar)
+        elif pg.route == "/buscar":
+            tela_buscar = BuscarTermosView(pg)
+            tela_buscar.navigation_bar = barra_navegacao
+            pg.views.append(tela_buscar)
 
-            pg.update()
+        pg.update()
 
     pg.on_route_change = roteamento
     roteamento()
