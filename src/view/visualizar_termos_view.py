@@ -97,5 +97,5 @@ class VisualizarTermosView(ft.View):
 
     def excluir(self,e):
         codigo = e.control.key
-        Termos().excluir(id_usuario=codigo)
+        Termos().excluir(id_termo=codigo)
         self.atualizar()

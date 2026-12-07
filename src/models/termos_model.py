@@ -59,7 +59,7 @@ class Termos:
             return None
 
     @staticmethod
-    def excluir(id_usuario:int) -> bool:
+    def excluir(id_termo:int) -> bool:
         conexao, cursor = Conexao().conectar()
     
         if not conexao:
@@ -69,9 +69,9 @@ class Termos:
         try:
             cursor.execute("""
                             DELETE FROM tb_termos
-                            WHERE id_usuario = %s
+                            WHERE id_termo = %s
                             """,
-                            [id_usuario])
+                            [id_termo])
             conexao.commit()
             conexao.close()
             return True
