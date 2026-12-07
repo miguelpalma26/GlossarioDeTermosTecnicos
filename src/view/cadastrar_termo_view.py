@@ -77,7 +77,7 @@ class CadastrarTermoView(ft.View):
         categoria = self.campo_categoria.value
 
         if termo == "" or definicao == "" or categoria == "":
-            self.pg.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Você não pode cadastrar um usuário vazio.",
+            self.pg.show_dialog(ft.SnackBar(content="Ops! Preencha o termo e a definição antes de o Dewey anotar.",
                                             bgcolor="#B91C1C"))
             return
         

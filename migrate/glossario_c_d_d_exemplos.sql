@@ -19,20 +19,14 @@ CREATE TABLE tb_termos (
  FOREIGN KEY (id_usuario) REFERENCES tb_usuarios (id_usuario)
 );
 
-INSERT INTO tb_usuarios (id_usuario, login, senha)
-VALUES (1, 'JamesOTop', 'SIXSEVEN');
+INSERT INTO `glossario`.`tb_usuarios` (`id_usuario`, `login`, `senha`) VALUES ('3', 'AlexLindao', '123');
 
-INSERT INTO tb_usuarios (id_usuario, login, senha)
-VALUES (2, 'Ronaldo', 'cafe');
+INSERT INTO `glossario`.`tb_usuarios` (`id_usuario`, `login`, `senha`) VALUES ('4', 'Neymar10', '2030');
 
-INSERT INTO tb_usuarios (id_usuario, login, senha)
-VALUES (3, 'JL123', 'seis');
+INSERT INTO `glossario`.`tb_usuarios` (`id_usuario`, `login`, `senha`) VALUES ('5', 'Gabriel', 'gol');
 
-INSERT INTO `glossario`.`tb_termos` (`id_usuario`, `termo`, `definicao`, `categoria`) 
-VALUES ('1', 'Jogar', 'participar de um jogo ou esporte, lançar ou atirar algo, apostar dinheiro ou arriscar-se em alguma situação.', 'verbo');
+INSERT INTO `glossario`.`tb_termos` (`id_termo`, `id_usuario`, `termo`, `definicao`, `categoria`) VALUES ('11', '3', 'Cavar', 'Abrir buraco', 'Verbo');
 
-INSERT INTO `glossario`.`tb_termos` (`id_usuario`, `termo`, `definicao`, `categoria`) 
-VALUES ('2', 'Bonito', ' algo ou alguém que possui beleza, harmonia, elegância ou que agrada aos sentidos e à mente.', 'adjetivo');
+INSERT INTO `glossario`.`tb_termos` (`id_termo`, `id_usuario`, `termo`, `definicao`, `categoria`) VALUES ('12', '4', 'Ganhar', 'Recebe algo por merecimento', 'Verbo');
 
-INSERT INTO `glossario`.`tb_termos` (`id_usuario`, `termo`, `definicao`, `categoria`) 
-VALUES ('3', 'Cavalo', 'mamífero quadrúpede, herbívoro e domesticado', 'substantivo');
+INSERT INTO `glossario`.`tb_termos` (`id_termo`, `id_usuario`, `termo`, `definicao`, `categoria`) VALUES ('13', '5', 'GTA VI', 'Jogo de videogame', 'Substantivo');
