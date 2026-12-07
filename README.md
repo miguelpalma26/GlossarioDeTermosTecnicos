@@ -115,5 +115,3 @@ python main.py
 | **Primária (Petróleo)** | `#1A535C` / `#112A30` | Botões principais, títulos e estrutura da logo |
 | **Destaque (Marca-Texto)** | `#FACC15` / `#FEF9C3` | Grifo nos títulos, ícones ativos e indicadores |
 | **Fundo Principal** | `#F8F9FA` / `#FFFFFF` | Fundo das telas e cards centrais |
-
-```
