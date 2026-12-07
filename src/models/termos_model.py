@@ -79,3 +79,24 @@ class Termos:
         except Exception as e:
             print(f"ERRO AO INSERIR: {e}")
             return None
+
+    @staticmethod
+    def buscar_por_inicio_termo(id_usuario: int, texto_busca: str) -> list[dict]:
+        conexao, cursor = Conexao().conectar()
+        if not conexao:
+            print("Erro ao conectar.")
+            return []
+        try:
+            # O '%' apenas no final garante que a palavra COMECE com texto_busca
+            padrao = f"{texto_busca}%"
+            cursor.execute("""
+                SELECT id_termo, termo, definicao, categoria 
+                FROM tb_termos 
+                WHERE id_usuario = %s AND termo LIKE %s;
+            """, [id_usuario, padrao])
+            resultados = cursor.fetchall()
+            conexao.close()
+            return resultados
+        except Exception as e:
+            print(f"ERRO AO BUSCAR: {e}")
+            return []
